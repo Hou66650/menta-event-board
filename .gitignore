@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env*
+*.env
+private/
+*.json
+*.jsonl
+*.gz
+*.tsv
+*.npy
+*.pt
+*.pkl
+*.log
+*.wav
+*.png
+*.csv
+*.tmp

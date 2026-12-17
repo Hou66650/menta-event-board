@@ -1,0 +1,20 @@
+[Unit]
+Description=MENTA multi-project training dashboard
+After=network-online.target
+[Service]
+User=trainmon
+Group=trainmon
+WorkingDirectory=/opt/menta-event-board
+StateDirectory=menta-event-board
+EnvironmentFile=/etc/menta-event-board.env
+ExecStart=/usr/bin/python3 -Bu /opt/menta-event-board/mon.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CapabilityBoundingSet=
+Nice=10
+[Install]
+WantedBy=multi-user.target
