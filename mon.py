@@ -88,6 +88,10 @@ class Web(BaseHTTPRequestHandler):
    data=dict(obj,train=[v for v in obj['train']if v['step']>st],devices=[row for row in list(hist)if row[0]>at])
    content=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
    typ='application/json'
+  elif u.path=='/api/focus':
+   try:content=(R/'focus.json').read_bytes()
+   except FileNotFoundError:content=b'{}'
+   typ='application/json'
   elif u.path in ('/','/index.html','/main.js','/style.css'):
    path=A/(u.path[1:]or 'index.html')
    content=path.read_bytes();typ={'.js':'application/javascript','.css':'text/css','.html':'text/html'}[path.suffix]
